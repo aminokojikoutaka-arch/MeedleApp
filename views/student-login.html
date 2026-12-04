@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Sign In &amp; Sign Up</title>
+  <style>
+    :root {
+      --bg-page: #f6f3f4;
+      --bg-surface: #ffffff;
+      --bg-subtle: #fdf8f9;
+      --burgundy: #912338;
+      --burgundy-dark: #73192b;
+      --gold: #db6e1f;
+      --gold-dark: #b85610;
+      --gold-soft: #fff4eb;
+      --ink: #1f1b1c;
+      --muted: #5c5255;
+      --border: #e5d8dc;
+      --ok-bg: #ecfdf5;
+      --ok-text: #047857;
+      --ok-border: #a7f3d0;
+      --err-bg: #fef2f2;
+      --err-text: #b91c1c;
+      --err-border: #fecaca;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 480px;
+      margin: 2rem auto;
+      padding: 0 1rem 3rem;
+      line-height: 1.5;
+      color: var(--ink);
+      background:
+      linear-gradient(rgba(246, 243, 244, 0.45), rgba(246, 243, 244, 0.62)),
+      url('/1038523.jpg') center / cover no-repeat fixed;
+      min-height: 100vh;
+    }
+    
+
+    .top-link {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: var(--burgundy);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 6px 20px rgba(145, 35, 56, 0.08);
+    }
+
+    .card--signin {
+      border-top-color: var(--burgundy);
+    }
+
+    h1 {
+      margin: 0 0 0.85rem;
+      font-size: 1.45rem;
+      color: var(--gold-dark);
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.2rem;
+      color: var(--burgundy);
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    label {
+      display: block;
+      margin-top: 0.75rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      margin-top: 0.25rem;
+      border: 1px solid #d4c4c9;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(145, 35, 56, 0.14);
+    }
+
+    button {
+      margin-top: 0.95rem;
+      padding: 0.58rem 1rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      background: var(--gold);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--gold-dark);
+    }
+
+    button.primary {
+      background: var(--burgundy);
+    }
+
+    button.primary:hover {
+      background: var(--burgundy-dark);
+    }
+
+    .code-box {
+      margin-top: 0.9rem;
+      padding: 0.8rem;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid #f0c7a8;
+    }
+
+    .hint {
+      margin-top: 0.55rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ok-text);
+    }
+
+    .msg {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      min-height: 1.2em;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .msg:empty {
+      padding: 0;
+    }
+
+    .err {
+      color: var(--err-text);
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+    }
+
+    .ok {
+      color: var(--ok-text);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+    }
+  </style>
+</head>
+<body>
+  <a class="top-link" href="/">← Back to Home</a>
+
+  <div class="card">
+    <h1>Student Sign Up</h1>
+    <form id="stu-reg-form">
+      <label for="stu-reg-name">Full Name</label>
+      <input id="stu-reg-name" name="name" type="text" required minlength="2" maxlength="80" />
+
+      <label for="stu-reg-email">Gmail / Email</label>
+      <input id="stu-reg-email" name="email" type="email" required />
+
+      <label for="stu-reg-password">Password (min 8 chars)</label>
+      <input id="stu-reg-password" name="password" type="password" required minlength="8" maxlength="128" />
+
+      <button type="submit">Send Verification Code</button>
+    </form>
+
+    <div id="stu-reg-code-step" class="code-box" style="display: none;">
+      <label for="stu-reg-code">Enter 6-Digit Email Code</label>
+      <input id="stu-reg-code" type="text" maxlength="6" placeholder="123456" />
+      <button id="stu-reg-verify-btn" class="primary" type="button">Approve Code &amp; Create Account</button>
+    </div>
+    <div id="stu-reg-hint" class="hint"></div>
+    <div id="stu-reg-msg" class="msg"></div>
+  </div>
+
+  <div class="card card--signin">
+    <h2>Student Sign In</h2>
+    <form id="stu-login-form">
+      <label for="stu-login-email">Gmail / Email</label>
+      <input id="stu-login-email" name="email" type="email" required />
+
+      <label for="stu-login-password">Password</label>
+      <input id="stu-login-password" name="password" type="password" required />
+
+      <button class="primary" type="submit">Send Sign-In Code</button>
+    </form>
+
+    <div id="stu-login-code-step" class="code-box" style="display: none;">
+      <label for="stu-login-code">Enter 6-Digit Email Code</label>
+      <input id="stu-login-code" type="text" maxlength="6" placeholder="123456" />
+      <button id="stu-login-verify-btn" type="button">Approve Code &amp; Log In</button>
+    </div>
+    <div id="stu-login-hint" class="hint"></div>
+    <div id="stu-login-msg" class="msg"></div>
+  </div>
+
+  <script>
+    let pendingRegEmail = '';
+    let pendingLoginEmail = '';
+
+    const regForm = document.getElementById('stu-reg-form');
+    const regCodeStep = document.getElementById('stu-reg-code-step');
+    const regVerifyBtn = document.getElementById('stu-reg-verify-btn');
+    const regHint = document.getElementById('stu-reg-hint');
+    const regMsg = document.getElementById('stu-reg-msg');
+
+    const loginForm = document.getElementById('stu-login-form');
+    const loginCodeStep = document.getElementById('stu-login-code-step');
+    const loginVerifyBtn = document.getElementById('stu-login-verify-btn');
+    const loginHint = document.getElementById('stu-login-hint');
+    const loginMsg = document.getElementById('stu-login-msg');
+
+    function showMsg(el, text, type = '') {
+      el.textContent = text;
+      el.className = `msg ${type}`.trim();
+    }
+
+    regForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showMsg(regMsg, '');
+      regHint.textContent = '';
+
+      const payload = {
+        ...Object.fromEntries(new FormData(regForm).entries()),
+        role: 'student',
+        roleLabel: 'Student'
+      };
+
+      const res = await fetch('/api/auth/request-register-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showMsg(regMsg, data.error || 'Could not send verification code.', 'err');
+        return;
+      }
+
+      pendingRegEmail = payload.email;
+      regCodeStep.style.display = 'block';
+      regHint.textContent = `Verification code sent! Local test code: ${data.devCode}`;
+    });
+
+    regVerifyBtn.addEventListener('click', async () => {
+      showMsg(regMsg, '');
+      const code = document.getElementById('stu-reg-code').value.trim();
+
+      const res = await fetch('/api/auth/verify-register-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: pendingRegEmail, code })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showMsg(regMsg, data.error || 'Verification failed.', 'err');
+        return;
+      }
+
+      showMsg(regMsg, 'Code approved! Redirecting to your dashboard...', 'ok');
+      window.location.href = '/student-dashboard';
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showMsg(loginMsg, '');
+      loginHint.textContent = '';
+
+      const payload = {
+        ...Object.fromEntries(new FormData(loginForm).entries()),
+        role: 'student'
+      };
+
+      const res = await fetch('/api/auth/request-login-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showMsg(loginMsg, data.error || 'Could not send sign-in code.', 'err');
+        return;
+      }
+
+      pendingLoginEmail = payload.email;
+      loginCodeStep.style.display = 'block';
+      loginHint.textContent = `Verification code sent! Local test code: ${data.devCode}`;
+    });
+
+    loginVerifyBtn.addEventListener('click', async () => {
+      showMsg(loginMsg, '');
+      const code = document.getElementById('stu-login-code').value.trim();
+
+      const res = await fetch('/api/auth/verify-login-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: pendingLoginEmail, code })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showMsg(loginMsg, data.error || 'Verification failed.', 'err');
+        return;
+      }
+
+      showMsg(loginMsg, 'Code approved! Logging in...', 'ok');
+      window.location.href = '/student-dashboard';
+    });
+  </script>
+</body>
+</html>

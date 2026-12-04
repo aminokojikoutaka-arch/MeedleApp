@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher / Tutor Sign In &amp; Sign Up</title>
+  <style>
+    :root {
+      --bg-page: #f6f3f4;
+      --bg-surface: #ffffff;
+      --bg-subtle: #fdf8f9;
+      --burgundy: #912338;
+      --burgundy-dark: #73192b;
+      --gold: #db6e1f;
+      --gold-dark: #b85610;
+      --gold-soft: #fff4eb;
+      --ink: #1f1b1c;
+      --muted: #5c5255;
+      --border: #e5d8dc;
+      --ok-bg: #ecfdf5;
+      --ok-text: #047857;
+      --ok-border: #a7f3d0;
+      --err-bg: #fef2f2;
+      --err-text: #b91c1c;
+      --err-border: #fecaca;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 480px;
+      margin: 2rem auto;
+      padding: 0 1rem 3rem;
+      line-height: 1.5;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(246, 243, 244, 0.55), rgba(246, 243, 244, 0.72)),
+        url('/sgw-course_1.jpg') center / cover no-repeat fixed;
+      min-height: 100vh;
+    }
+
+    .top-link {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: var(--burgundy);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--burgundy);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 6px 20px rgba(145, 35, 56, 0.05);
+    }
+
+    .card--signin {
+      border-top-color: var(--gold);
+    }
+
+    h1 {
+      margin: 0 0 0.85rem;
+      font-size: 1.45rem;
+      color: var(--burgundy);
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.2rem;
+      color: var(--gold-dark);
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    label {
+      display: block;
+      margin-top: 0.75rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      margin-top: 0.25rem;
+      border: 1px solid #d4c4c9;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(145, 35, 56, 0.14);
+    }
+
+    button {
+      margin-top: 0.95rem;
+      padding: 0.58rem 1rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      background: var(--gold);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--gold-dark);
+    }
+
+    button.primary {
+      background: var(--burgundy);
+    }
+
+    button.primary:hover {
+      background: var(--burgundy-dark);
+    }
+
+    .code-box {
+      margin-top: 0.9rem;
+      padding: 0.8rem;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid #f0c7a8;
+    }
+
+    .hint {
+      margin-top: 0.55rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ok-text);
+    }
+
+    .msg {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      min-height: 1.2em;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .msg:empty {
+      padding: 0;
+    }
+
+    .err {
+      color: var(--err-text);
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+    }
+
+    .ok {
+      color: var(--ok-text);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+    }
+  </style>
+</head>
+<body>
+  <a class="top-link" href="/">← Back to Home</a>
+
+  <div class="card">
+    <h1>Teacher / Tutor Sign Up</h1>
+    <form id="teacher-reg-form">
+      <label for="teacher-reg-name">Full Name</label>
+      <input id="teacher-reg-name" name="name" type="text" required minlength="2" maxlength="80" />
+
+      <label for="teacher-reg-role">Role Label (e.g., Math Tutor, Professor)</label>
+      <input id="teacher-reg-role" name="roleLabel" type="text" placeholder="Teacher / Tutor" maxlength="40" />
+
+      <label for="teacher-reg-email">Gmail / Email</label>
+      <input id="teacher-reg-email" name="email" type="email" required />
+
+      <label for="teacher-reg-password">Password (min 8 chars)</label>
+      <input id="teacher-reg-password" name="password" type="password" required minlength="8" maxlength="128" />
+
+      <button type="submit">Send Verification Code</button>
+    </form>
+
+    <div id="teacher-reg-code-step" class="code-box" style="display: none;">
+      <label for="teacher-reg-code">Enter 6-Digit Email Code</label>
+      <input id="teacher-reg-code" type="text" maxlength="6" placeholder="123456" />
+      <button id="teacher-reg-verify-btn" class="gold" type="button">Approve Code &amp; Create Account</button>
+    </div>
+    <div id="teacher-reg-hint" class="hint"></div>
+    <div id="teacher-reg-msg" class="msg"></div>
+  </div>
+
+  <div class="card card--signin">
+    <h2>Teacher / Tutor Sign In</h2>
+    <form id="teacher-login-form">
+      <label for="teacher-login-email">Gmail / Email</label>
+      <input id="teacher-login-email" name="email" type="email" required />
+
+      <label for="teacher-login-password">Password</label>
+      <input id="teacher-login-password" name="password" type="password" required />
+
+      <button class="gold" type="submit">Send Sign-In Code</button>
+    </form>
+
+    <div id="teacher-login-code-step" class="code-box" style="display: none;">
+      <label for="teacher-login-code">Enter 6-Digit Email Code</label>
+      <input id="teacher-login-code" type="text" maxlength="6" placeholder="123456" />
+      <button id="teacher-login-verify-btn" type="button">Approve Code &amp; Open Dashboard</button>
+    </div>
+    <div id="teacher-login-hint" class="hint"></div>
+    <div id="teacher-login-msg" class="msg"></div>
+  </div>
+
+  <script>
+    let pendingTeacherRegEmail = '';
+    let pendingTeacherLoginEmail = '';
+
+    const regForm = document.getElementById('teacher-reg-form');
+    const regCodeStep = document.getElementById('teacher-reg-code-step');
+    const regVerifyBtn = document.getElementById('teacher-reg-verify-btn');
+    const regHint = document.getElementById('teacher-reg-hint');
+    const regMsg = document.getElementById('teacher-reg-msg');
+
+    const loginForm = document.getElementById('teacher-login-form');
+    const loginCodeStep = document.getElementById('teacher-login-code-step');
+    const loginVerifyBtn = document.getElementById('teacher-login-verify-btn');
+    const loginHint = document.getElementById('teacher-login-hint');
+    const loginMsg = document.getElementById('teacher-login-msg');
+
+    function showMsg(el, text, type = '') {
+      el.textContent = text;
+      el.className = `msg ${type}`.trim();
+    }
+
+    regForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showMsg(regMsg, '');
+      regHint.textContent = '';
+
+      const payload = {
+        ...Object.fromEntries(new FormData(regForm).entries()),
+        role: 'teacher'
+      };
+
+      const res = await fetch('/api/auth/request-register-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showMsg(regMsg, data.error || 'Could not send verification code.', 'err');
+        return;
+      }
+
+      pendingTeacherRegEmail = payload.email;
+      regCodeStep.style.display = 'block';
+      regHint.textContent = `Verification code sent! Local test code: ${data.devCode}`;
+    });
+
+    regVerifyBtn.addEventListener('click', async () => {
+      showMsg(regMsg, '');
+      const code = document.getElementById('teacher-reg-code').value.trim();
+
+      const res = await fetch('/api/auth/verify-register-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: pendingTeacherRegEmail, code })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showMsg(regMsg, data.error || 'Verification failed.', 'err');
+        return;
+      }
+
+      showMsg(regMsg, 'Code approved! Opening dashboard...', 'ok');
+      window.location.href = '/dashboard';
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showMsg(loginMsg, '');
+      loginHint.textContent = '';
+
+      const payload = {
+        ...Object.fromEntries(new FormData(loginForm).entries()),
+        role: 'teacher'
+      };
+
+      const res = await fetch('/api/auth/request-login-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showMsg(loginMsg, data.error || 'Could not send sign-in code.', 'err');
+        return;
+      }
+
+      pendingTeacherLoginEmail = payload.email;
+      loginCodeStep.style.display = 'block';
+      loginHint.textContent = `Verification code sent! Local test code: ${data.devCode}`;
+    });
+
+    loginVerifyBtn.addEventListener('click', async () => {
+      showMsg(loginMsg, '');
+      const code = document.getElementById('teacher-login-code').value.trim();
+
+      const res = await fetch('/api/auth/verify-login-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: pendingTeacherLoginEmail, code })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showMsg(loginMsg, data.error || 'Verification failed.', 'err');
+        return;
+      }
+
+      showMsg(loginMsg, 'Code approved! Opening dashboard...', 'ok');
+      window.location.href = '/dashboard';
+    });
+  </script>
+</body>
+</html>

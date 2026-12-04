@@ -1,0 +1,57 @@
+[
+  {
+    "id": "f7bac518-bfda-4792-b7e4-cbf720bb9349",
+    "name": "Student1",
+    "email": "makouteich@gmail.com",
+    "passwordHash": "$2b$10$wCwzHhhM53qFRKd7J/Ef/eI.mOyuPd8pZdBlacze6bQJJFNO8xvUS",
+    "role": "student",
+    "roleLabel": "Student",
+    "slug": "student1-f9bf",
+    "emailVerified": true,
+    "createdAt": "2026-12-02T00:19:56.203Z"
+  },
+  {
+    "id": "a77ad547-249e-4a56-b83c-78b5c1fe0904",
+    "name": "T1SOEN287",
+    "email": "t1soen287@gmail.com",
+    "passwordHash": "$2b$10$jWYJSPxhXxlg6/bm24zAMeeHp8aTEi54hN7UYbATLag.b3FrezfLm",
+    "role": "teacher",
+    "roleLabel": "Soen Teacher",
+    "slug": "t1soen287-0a56",
+    "emailVerified": true,
+    "createdAt": "2026-12-02T19:17:07.660Z"
+  },
+  {
+    "id": "d4799b8c-3e76-4c99-8cb2-33524d01bb77",
+    "name": "Student1",
+    "email": "student1@gmail.com",
+    "passwordHash": "$2b$10$5O1Iv1xXTDxhD94CaGZEQOF27Ykd5i.MXWRvTEiSRMVymU0bGJqBq",
+    "role": "student",
+    "roleLabel": "Student",
+    "slug": "student1-5bfe",
+    "emailVerified": true,
+    "createdAt": "2026-12-02T19:44:31.026Z"
+  },
+  {
+    "id": "1354b128-1554-44c1-98c5-44ae5fae80e4",
+    "name": "Aminokoji Koutaka",
+    "email": "aminokojikoutaka@gmail.com",
+    "passwordHash": "$2b$10$4jUh6z5G4tERYdr9jhYiI.aQFnUBpaxrHpzXVKeL.vKWGbxZo30Wq",
+    "role": "teacher",
+    "roleLabel": "tutor",
+    "slug": "aminokoji-koutaka-9f13",
+    "emailVerified": true,
+    "createdAt": "2026-12-03T23:45:01.810Z"
+  },
+  {
+    "id": "9e87ab68-e392-48de-b272-aba68d571af9",
+    "name": "student2",
+    "email": "student2@gmail.com",
+    "passwordHash": "$2b$10$XC8MokVx6rsNI5OBAiFQn.jULkjWGJ55Xybe779CpXlVAowPdLonC",
+    "role": "student",
+    "roleLabel": "Student",
+    "slug": "student2-8438",
+    "emailVerified": true,
+    "createdAt": "2026-12-04T00:21:24.821Z"
+  }
+]

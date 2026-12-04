@@ -1,0 +1,28 @@
+[
+  {
+    "id": "aa162198-75b3-4435-887a-b8dd432ebe7e",
+    "ownerId": "1354b128-1554-44c1-98c5-44ae5fae80e4",
+    "studentId": "1354b128-1554-44c1-98c5-44ae5fae80e4",
+    "date": "2026-12-04",
+    "startTime": "09:00",
+    "endTime": "09:30",
+    "clientName": "student1",
+    "clientEmail": "student1@gmail.com",
+    "notes": "",
+    "status": "confirmed",
+    "createdAt": "2026-12-03T23:46:09.440Z"
+  },
+  {
+    "id": "686b672a-cc30-42d6-a1a0-7f308c83fdf3",
+    "ownerId": "a77ad547-249e-4a56-b83c-78b5c1fe0904",
+    "studentId": "a77ad547-249e-4a56-b83c-78b5c1fe0904",
+    "date": "2026-12-04",
+    "startTime": "09:00",
+    "endTime": "09:30",
+    "clientName": "s2",
+    "clientEmail": "s2@gmail.com",
+    "notes": "I was first",
+    "status": "confirmed",
+    "createdAt": "2026-12-04T00:44:41.298Z"
+  }
+]

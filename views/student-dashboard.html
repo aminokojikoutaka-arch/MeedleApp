@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — Meetings</title>
+  <style>
+    :root {
+      --bg-page: #f6f3f4;
+      --bg-surface: #ffffff;
+      --burgundy: #912338;
+      --burgundy-dark: #73192b;
+      --burgundy-soft: #fdf2f4;
+      --gold: #db6e1f;
+      --gold-dark: #b85610;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --crimson: #b91c1c;
+      --crimson-soft: #fef2f2;
+      --crimson-border: #fecaca;
+      --ink: #1f1b1c;
+      --muted: #5e5457;
+      --border: #e4d5da;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 840px;
+      margin: 2rem auto;
+      padding: 0 1rem 3rem;
+      line-height: 1.5;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(246, 243, 244, 0.45), rgba(246, 243, 244, 0.62)),
+        url('/1038523.jpg') center / cover no-repeat fixed;
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--burgundy);
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      border-bottom: 3px solid var(--gold);
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      box-shadow: 0 6px 18px rgba(145, 35, 56, 0.14);
+    }
+
+    .top-bar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      margin-right: 0.75rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+      box-shadow: 0 6px 20px rgba(145, 35, 56, 0.08);
+    }
+
+    .card h2 {
+      margin: 0 0 0.75rem;
+      color: var(--burgundy);
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    label {
+      display: block;
+      margin-top: 0.75rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.52rem 0.65rem;
+      margin-top: 0.25rem;
+      border: 1px solid #d4c4c9;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(145, 35, 56, 0.14);
+    }
+
+    .slots-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .slot-btn {
+      padding: 0.45rem 0.78rem;
+      border: 1px solid var(--emerald);
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--emerald);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .slot-btn.selected {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    button.primary {
+      margin-top: 1rem;
+      padding: 0.6rem 1.05rem;
+      border: none;
+      border-radius: 7px;
+      background: var(--burgundy);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--burgundy-dark);
+    }
+
+    button.primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      padding: 0.45rem 0.8rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--gold);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.secondary:hover {
+      background: var(--gold-dark);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      min-width: 560px;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.55rem;
+      border-bottom: 2px solid var(--burgundy);
+      background: var(--burgundy-soft);
+      color: var(--burgundy);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    td {
+      text-align: left;
+      padding: 0.55rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .status--confirmed, .status--accepted {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .status--cancelled {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid var(--crimson-border);
+    }
+
+    .msg {
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      min-height: 1.2em;
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .msg:empty {
+      padding: 0;
+    }
+
+    .err {
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+    }
+
+    .ok {
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div>
+      <h1 id="stu-heading" style="margin: 0; font-size: 1.45rem;">Student Dashboard</h1>
+      <div id="stu-meta" style="font-size: 0.9rem; color: #f8e6ea;"></div>
+    </div>
+    <div>
+      <a href="/">Home</a>
+      <button id="stu-logout" class="secondary" type="button">Log Out</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Set Up a Meeting</h2>
+    <form id="stu-booking-form" novalidate>
+      <label for="stu-owner">Choose Teacher / Tutor</label>
+      <select id="stu-owner" required>
+        <option value="">Loading teachers &amp; tutors...</option>
+      </select>
+
+      <label for="stu-date">Date</label>
+      <input id="stu-date" type="date" required />
+
+      <label>Available Time Slots</label>
+      <div id="stu-slots" class="slots-grid">
+        <span class="muted">Select a teacher/tutor and date to load slots.</span>
+      </div>
+      <input id="stu-start-time" type="hidden" required />
+
+      <label for="stu-notes">Meeting Topic / Notes (optional)</label>
+      <textarea id="stu-notes" rows="2" maxlength="300" placeholder="What would you like to cover?"></textarea>
+
+      <button id="stu-submit" class="primary" type="submit" disabled>Schedule Meeting</button>
+      <div id="stu-msg" class="msg"></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>My Scheduled Meetings</h2>
+    <div id="student-cancel-notice" class="msg err" style="display: none; margin-bottom: 0.75rem;"></div>
+    <div id="my-meetings-status" class="muted">Loading your meetings...</div>
+    <table id="my-meetings-table" style="display: none;">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Teacher / Tutor</th>
+          <th>Notes</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="my-meetings-tbody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    let currentUser = null;
+    const ownerSelect = document.getElementById('stu-owner');
+    const dateInput = document.getElementById('stu-date');
+    const slotsDiv = document.getElementById('stu-slots');
+    const startTimeInput = document.getElementById('stu-start-time');
+    const submitBtn = document.getElementById('stu-submit');
+    const msgEl = document.getElementById('stu-msg');
+
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    dateInput.min = today;
+    dateInput.value = today;
+
+    function setMsg(text, type = '') {
+      msgEl.textContent = text;
+      msgEl.className = `msg ${type}`.trim();
+    }
+
+    function clearSlot() {
+      startTimeInput.value = '';
+      submitBtn.disabled = true;
+      document.querySelectorAll('.slot-btn').forEach((b) => b.classList.remove('selected'));
+    }
+
+    async function loadSlots() {
+      clearSlot();
+      const ownerId = ownerSelect.value;
+      const date = dateInput.value;
+      if (!ownerId || !date) {
+        slotsDiv.innerHTML = '<span class="muted">Select a teacher/tutor and date to load slots.</span>';
+        return;
+      }
+
+      slotsDiv.innerHTML = '<span class="muted">Checking availability...</span>';
+      const res = await fetch(`/api/slots?ownerId=${encodeURIComponent(ownerId)}&date=${encodeURIComponent(date)}`);
+      const data = await res.json();
+      slotsDiv.innerHTML = '';
+
+      if (!res.ok) {
+        const span = document.createElement('span');
+        span.className = 'err';
+        span.textContent = data.error || 'Could not load slots.';
+        slotsDiv.appendChild(span);
+        return;
+      }
+
+      if (!data.slots || data.slots.length === 0) {
+        const span = document.createElement('span');
+        span.className = 'muted';
+        span.textContent = data.reason || 'No open slots on this date.';
+        slotsDiv.appendChild(span);
+        return;
+      }
+
+      for (const slot of data.slots) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'slot-btn';
+        btn.textContent = `${slot.startTime} - ${slot.endTime}`;
+        btn.addEventListener('click', () => {
+          clearSlot();
+          btn.classList.add('selected');
+          startTimeInput.value = slot.startTime;
+          submitBtn.disabled = false;
+        });
+        slotsDiv.appendChild(btn);
+      }
+    }
+
+    async function loadMyMeetings() {
+      const res = await fetch('/api/student/bookings');
+      const data = await res.json();
+      const noticeEl = document.getElementById('student-cancel-notice');
+      const statusEl = document.getElementById('my-meetings-status');
+      const table = document.getElementById('my-meetings-table');
+      const tbody = document.getElementById('my-meetings-tbody');
+      tbody.innerHTML = '';
+
+      if (!res.ok) {
+        noticeEl.textContent = '';
+        noticeEl.style.display = 'none';
+        statusEl.textContent = data.error || 'Could not load your meetings.';
+        table.style.display = 'none';
+        return;
+      }
+
+      if (!data.bookings || data.bookings.length === 0) {
+        noticeEl.textContent = '';
+        noticeEl.style.display = 'none';
+        statusEl.textContent = 'You have not scheduled any meetings yet.';
+        table.style.display = 'none';
+        return;
+      }
+
+      const cancelledList = data.bookings.filter((b) => b.status === 'cancelled');
+      if (cancelledList.length > 0) {
+        const items = cancelledList
+          .map((b) => `${b.providerName} cancelled your ${b.date} (${b.startTime}–${b.endTime}) meeting`)
+          .join(' • ');
+        noticeEl.textContent = `Cancellation Notice: ${items}.`;
+        noticeEl.style.display = 'block';
+      } else {
+        noticeEl.textContent = '';
+        noticeEl.style.display = 'none';
+      }
+
+      statusEl.textContent = '';
+      table.style.display = 'table';
+
+      for (const b of data.bookings) {
+        const tr = document.createElement('tr');
+        [b.date, `${b.startTime}–${b.endTime}`, b.providerName, b.notes || '—'].forEach((val) => {
+          const td = document.createElement('td');
+          td.textContent = val;
+          tr.appendChild(td);
+        });
+
+        const statusTd = document.createElement('td');
+        const pill = document.createElement('span');
+        const cls = b.status === 'cancelled' ? 'status--cancelled' : `status--${b.status}`;
+        pill.className = `status-pill ${cls}`;
+        pill.textContent = b.status;
+        statusTd.appendChild(pill);
+        tr.appendChild(statusTd);
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    document.getElementById('stu-booking-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setMsg('');
+
+      if (!ownerSelect.value || !dateInput.value || !startTimeInput.value) {
+        setMsg('Please choose a teacher/tutor, date, and time slot.', 'err');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const payload = {
+        ownerId: ownerSelect.value,
+        date: dateInput.value,
+        startTime: startTimeInput.value,
+        clientName: currentUser.name,
+        clientEmail: currentUser.email,
+        notes: document.getElementById('stu-notes').value
+      };
+
+      const res = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setMsg(data.error || 'Could not schedule meeting.', 'err');
+        await loadSlots();
+        return;
+      }
+
+      setMsg(`Scheduled: ${data.booking.date} at ${data.booking.startTime}–${data.booking.endTime}.`, 'ok');
+      document.getElementById('stu-notes').value = '';
+      await Promise.all([loadSlots(), loadMyMeetings()]);
+    });
+
+    document.getElementById('stu-logout').addEventListener('click', async () => {
+      if (!window.confirm('Are you sure you want to log out?')) {
+        return;
+      }
+      await fetch('/api/auth/logout', { method: 'POST' });
+      window.location.href = '/';
+    });
+
+    (async function init() {
+      const meRes = await fetch('/api/auth/me');
+      if (meRes.status === 401) {
+        window.location.href = '/student-login';
+        return;
+      }
+      const meData = await meRes.json();
+      currentUser = meData.user;
+      document.getElementById('stu-heading').textContent = `${currentUser.name} — Student Dashboard`;
+      document.getElementById('stu-meta').textContent = `${currentUser.roleLabel} • ${currentUser.email}`;
+
+      const ownersRes = await fetch('/api/owners');
+      const ownersData = await ownersRes.json();
+      ownerSelect.innerHTML = '';
+
+      if (!ownersData.owners || ownersData.owners.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'No teachers or tutors available yet';
+        ownerSelect.appendChild(opt);
+      } else {
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = '-- Select a teacher or tutor --';
+        ownerSelect.appendChild(placeholder);
+
+        for (const o of ownersData.owners) {
+          const opt = document.createElement('option');
+          opt.value = o.id;
+          opt.textContent = `${o.name} (${o.roleLabel})`;
+          ownerSelect.appendChild(opt);
+        }
+
+        if (ownersData.owners.length === 1) {
+          ownerSelect.value = ownersData.owners[0].id;
+        }
+      }
+
+      ownerSelect.addEventListener('change', () => {
+        setMsg('');
+        loadSlots();
+      });
+      dateInput.addEventListener('change', () => {
+        setMsg('');
+        loadSlots();
+      });
+
+      await Promise.all([loadSlots(), loadMyMeetings()]);
+    })();
+  </script>
+</body>
+</html>

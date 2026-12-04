@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher / Tutor Dashboard — Meedle</title>
+  <style>
+    :root {
+      --bg-page: #f6f3f4;
+      --bg-surface: #ffffff;
+      --burgundy: #912338;
+      --burgundy-dark: #73192b;
+      --burgundy-soft: #fdf2f4;
+      --gold: #db6e1f;
+      --gold-dark: #b85610;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --crimson: #b91c1c;
+      --crimson-soft: #fef2f2;
+      --crimson-border: #fecaca;
+      --ink: #1f1b1c;
+      --muted: #5e5457;
+      --border: #e4d5da;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 840px;
+      margin: 2rem auto;
+      padding: 0 1rem 3rem;
+      line-height: 1.5;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(246, 243, 244, 0.42), rgba(246, 243, 244, 0.58)),
+        url('/full-xsml-memorial-chapel-lee-presides-1960s.jpg') center / cover no-repeat fixed;
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: var(--burgundy);
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      border-bottom: 3px solid var(--gold);
+      margin-bottom: 1.25rem;
+      box-shadow: 0 6px 18px rgba(145, 35, 56, 0.14);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .top-actions a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1.5px solid var(--gold);
+      padding-bottom: 1px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--burgundy);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.35rem;
+      overflow-x: auto;
+      box-shadow: 0 6px 20px rgba(145, 35, 56, 0.08);
+    }
+
+    .card--share { border-top-color: var(--burgundy-dark); }
+    .card--schedule { border-top-color: var(--gold); }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      color: var(--burgundy);
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    .share-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .share-input {
+      flex: 1 1 320px;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      min-width: 680px;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.55rem;
+      border-bottom: 2px solid var(--burgundy);
+      background: var(--burgundy-soft);
+      color: var(--burgundy);
+      font-size: 0.84rem;
+      text-transform: uppercase;
+    }
+
+    td {
+      text-align: left;
+      padding: 0.55rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .status--confirmed, .status--accepted {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .status--cancelled {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid var(--crimson-border);
+    }
+
+    .actions-cell { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    button {
+      padding: 0.42rem 0.72rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #ffffff;
+    }
+
+    button.primary { background: var(--burgundy); padding: 0.58rem 1rem; font-size: 0.96rem; }
+    button.primary:hover:not(:disabled) { background: var(--burgundy-dark); }
+    button.secondary { background: var(--gold); }
+    button.secondary:hover:not(:disabled) { background: var(--gold-dark); }
+    button.accept-btn { background: var(--emerald); }
+    button.cancel-btn { background: var(--gold-dark); }
+    button.delete-btn { background: var(--crimson); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .day-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.55rem; flex-wrap: wrap; }
+    .day-label { width: 48px; font-weight: 700; text-transform: uppercase; color: var(--burgundy); }
+
+    input[type="time"], input[type="number"], input[type="text"] {
+      padding: 0.45rem 0.55rem;
+      border: 1px solid #d4c4c9;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(145, 35, 56, 0.14);
+    }
+
+    .msg { margin-top: 0.7rem; font-size: 0.9rem; color: var(--emerald); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div>
+      <h1 id="owner-heading" style="margin: 0; font-size: 1.45rem;">Teacher / Tutor Dashboard</h1>
+      <div id="owner-meta" style="font-size: 0.9rem; color: #f8e6ea;"></div>
+    </div>
+    <div class="top-actions">
+      <a href="/">Home</a>
+      <a href="/book">Quick Book</a>
+      <button id="logout-btn" class="secondary" type="button">Log Out</button>
+    </div>
+  </div>
+
+  <div class="card card--share">
+    <h2>Direct Booking Link</h2>
+    <p class="muted" style="margin: 0 0 0.65rem;">
+      Copy and paste this URL anywhere to send students straight to your booking page with your schedule preselected.
+    </p>
+    <div class="share-row">
+      <input id="share-link-input" class="share-input" type="text" readonly aria-label="Direct student booking link" value="" />
+      <button id="copy-link-btn" class="secondary" type="button">Copy Link</button>
+      <a id="open-share-link" class="muted" href="/book" target="_blank" rel="noopener noreferrer" style="font-weight: 600; color: var(--burgundy);">
+        Open Link ↗
+      </a>
+    </div>
+    <div id="copy-link-status" class="msg" style="min-height: 1.2em;"></div>
+  </div>
+
+  <div class="card">
+    <h2>Incoming Meetings &amp; Bookings</h2>
+    <div id="bookings-status">Loading bookings...</div>
+    <table id="bookings-table" style="display: none;">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Student / Client</th>
+          <th>Notes</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="bookings-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="card card--schedule">
+    <h2>Availability &amp; Weekly Hours</h2>
+    <form id="schedule-form">
+      <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">
+        Slot Duration (minutes):
+        <input id="slot-duration" type="number" min="10" max="240" required style="width: 110px; margin-left: 0.4rem;" />
+      </label>
+
+      <div id="days-container" style="margin-top: 0.75rem;"></div>
+
+      <label style="display: block; font-weight: 600; margin-top: 0.85rem;">
+        Blocked Dates (comma-separated YYYY-MM-DD):
+        <input id="blocked-dates" type="text" placeholder="2026-12-25, 2027-01-01" style="width: 100%; margin-top: 0.3rem;" />
+      </label>
+
+      <button class="primary" type="submit" style="margin-top: 1rem;">Save Schedule</button>
+      <div id="schedule-msg" class="msg"></div>
+    </form>
+  </div>
+
+  <script>
+    const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+    const shareInput = document.getElementById('share-link-input');
+    const copyLinkBtn = document.getElementById('copy-link-btn');
+    const openShareLink = document.getElementById('open-share-link');
+    const copyLinkStatus = document.getElementById('copy-link-status');
+
+    function configureDirectBookingLink(user) {
+      if (!user || !user.id) return;
+      const directUrl = `${window.location.origin}/book?ownerId=${encodeURIComponent(user.id)}`;
+      shareInput.value = directUrl;
+      openShareLink.href = directUrl;
+    }
+
+    copyLinkBtn.addEventListener('click', async () => {
+      const value = shareInput.value.trim();
+      if (!value) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          shareInput.select();
+          document.execCommand('copy');
+        }
+        copyLinkStatus.textContent = 'Link copied! Paste it anywhere to share.';
+      } catch (err) {
+        shareInput.select();
+        copyLinkStatus.textContent = 'Link highlighted—press Ctrl+C (or Cmd+C) to copy.';
+      }
+    });
+
+    function renderDays(weeklyHours) {
+      const container = document.getElementById('days-container');
+      container.innerHTML = '';
+      for (const k of DAY_KEYS) {
+        const cfg = weeklyHours[k] || { enabled: false, start: '09:00', end: '17:00' };
+        const row = document.createElement('div');
+        row.className = 'day-row';
+
+        const lbl = document.createElement('span');
+        lbl.className = 'day-label';
+        lbl.textContent = k;
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = Boolean(cfg.enabled);
+        cb.dataset.day = k;
+        cb.className = 'day-enabled';
+
+        const startInp = document.createElement('input');
+        startInp.type = 'time';
+        startInp.value = cfg.start;
+        startInp.dataset.day = k;
+        startInp.className = 'day-start';
+
+        const dash = document.createElement('span');
+        dash.textContent = 'to';
+
+        const endInp = document.createElement('input');
+        endInp.type = 'time';
+        endInp.value = cfg.end;
+        endInp.dataset.day = k;
+        endInp.className = 'day-end';
+
+        row.append(lbl, cb, startInp, dash, endInp);
+        container.appendChild(row);
+      }
+    }
+
+    async function loadBookings() {
+      const res = await fetch('/api/dashboard/bookings');
+      if (res.status === 401) {
+        window.location.href = '/login';
+        return;
+      }
+      const data = await res.json();
+      const statusEl = document.getElementById('bookings-status');
+      const table = document.getElementById('bookings-table');
+      const tbody = document.getElementById('bookings-tbody');
+      tbody.innerHTML = '';
+
+      if (!data.bookings || data.bookings.length === 0) {
+        statusEl.textContent = 'No meetings scheduled yet.';
+        table.style.display = 'none';
+        return;
+      }
+
+      statusEl.textContent = '';
+      table.style.display = 'table';
+
+      for (const b of data.bookings) {
+        const tr = document.createElement('tr');
+        const clientText = `${b.clientName} (${b.clientEmail})`;
+        [b.date, `${b.startTime}–${b.endTime}`, clientText, b.notes || '—'].forEach((val) => {
+          const td = document.createElement('td');
+          td.textContent = val;
+          tr.appendChild(td);
+        });
+
+        const statusTd = document.createElement('td');
+        const pill = document.createElement('span');
+        pill.className = `status-pill status--${b.status}`;
+        pill.textContent = b.status;
+        statusTd.appendChild(pill);
+        tr.appendChild(statusTd);
+
+        const actionsTd = document.createElement('td');
+        const actWrap = document.createElement('div');
+        actWrap.className = 'actions-cell';
+        const isCancelled = b.status === 'cancelled';
+
+        const acceptBtn = document.createElement('button');
+        acceptBtn.type = 'button';
+        acceptBtn.className = 'accept-btn';
+        acceptBtn.textContent = 'Accept';
+        acceptBtn.disabled = isCancelled || b.status === 'accepted';
+        acceptBtn.addEventListener('click', async () => {
+          await fetch(`/api/dashboard/bookings/${encodeURIComponent(b.id)}/accept`, { method: 'PATCH' });
+          await loadBookings();
+        });
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'cancel-btn';
+        cancelBtn.textContent = isCancelled ? 'Uncancel' : 'Cancel';
+        cancelBtn.addEventListener('click', async () => {
+          await fetch(`/api/dashboard/bookings/${encodeURIComponent(b.id)}/toggle-cancel`, { method: 'PATCH' });
+          await loadBookings();
+        });
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'delete-btn';
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.disabled = isCancelled;
+        deleteBtn.addEventListener('click', async () => {
+          await fetch(`/api/dashboard/bookings/${encodeURIComponent(b.id)}`, { method: 'DELETE' });
+          await loadBookings();
+        });
+
+        actWrap.append(acceptBtn, cancelBtn, deleteBtn);
+        actionsTd.appendChild(actWrap);
+        tr.appendChild(actionsTd);
+        tbody.appendChild(tr);
+      }
+    }
+
+    async function loadSchedule() {
+      const res = await fetch('/api/dashboard/schedule');
+      if (!res.ok) return;
+      const data = await res.json();
+      const sched = data.schedule;
+      document.getElementById('slot-duration').value = sched.slotDurationMinutes;
+      document.getElementById('blocked-dates').value = (sched.blockedDates || []).join(', ');
+      renderDays(sched.weeklyHours || {});
+    }
+
+    document.getElementById('schedule-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('schedule-msg');
+      msg.textContent = '';
+
+      const weeklyHours = {};
+      for (const k of DAY_KEYS) {
+        const enabled = document.querySelector(`.day-enabled[data-day="${k}"]`).checked;
+        const start = document.querySelector(`.day-start[data-day="${k}"]`).value;
+        const end = document.querySelector(`.day-end[data-day="${k}"]`).value;
+        weeklyHours[k] = { enabled, start, end };
+      }
+
+      const blockedDates = document
+        .getElementById('blocked-dates')
+        .value.split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const res = await fetch('/api/dashboard/schedule', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slotDurationMinutes: Number(document.getElementById('slot-duration').value),
+          weeklyHours,
+          blockedDates
+        })
+      });
+      const data = await res.json();
+      msg.textContent = res.ok ? 'Schedule saved!' : (data.error || 'Could not save schedule.');
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      if (!window.confirm('Are you sure you want to log out?')) return;
+      await fetch('/api/auth/logout', { method: 'POST' });
+      window.location.href = '/';
+    });
+
+    (async function init() {
+      const meRes = await fetch('/api/auth/me');
+      if (meRes.status === 401) {
+        window.location.href = '/login';
+        return;
+      }
+      const meData = await meRes.json();
+      const user = meData.user;
+      if (user.role === 'student') {
+        window.location.href = '/student-dashboard';
+        return;
+      }
+      document.getElementById('owner-heading').textContent = `${user.name} — Dashboard`;
+      document.getElementById('owner-meta').textContent = `${user.roleLabel} • ${user.email}`;
+      configureDirectBookingLink(user);
+
+      await Promise.all([loadBookings(), loadSchedule()]);
+    })();
+  </script>
+</body>
+</html>

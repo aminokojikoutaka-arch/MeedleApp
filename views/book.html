@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Meeting — Meedle</title>
+  <style>
+    :root {
+      --bg-page: #f6f3f4;
+      --bg-surface: #ffffff;
+      --burgundy: #912338;
+      --burgundy-dark: #73192b;
+      --gold: #db6e1f;
+      --gold-dark: #b85610;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --crimson: #b91c1c;
+      --crimson-soft: #fef2f2;
+      --crimson-border: #fecaca;
+      --ink: #1f1b1c;
+      --muted: #5c5255;
+      --border: #e5d8dc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 780px;
+      margin: 1.75rem auto 2.5rem;
+      padding: 0 1rem 2rem;
+      line-height: 1.5;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(246, 243, 244, 0.34), rgba(246, 243, 244, 0.52)),
+        url('/1675348589675.jpg') center / cover no-repeat fixed;
+      min-height: 100vh;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding: 0.45rem 0.75rem;
+      width: fit-content;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .top-nav a {
+      color: var(--burgundy);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .booking-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--burgundy);
+      border-radius: 12px;
+      padding: 1.75rem 1.85rem;
+      box-shadow: 0 10px 28px rgba(15, 12, 13, 0.16);
+    }
+
+    .booking-card h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.6rem;
+      color: var(--burgundy);
+    }
+
+    .subtitle {
+      margin: 0 0 1.35rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .field select,
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid #d5c7cc;
+      border-radius: 7px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field select:focus,
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(145, 35, 56, 0.12);
+    }
+
+    .field textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .slots-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      background: #faf6f7;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .slot-btn {
+      padding: 0.45rem 0.78rem;
+      border: 1px solid var(--emerald);
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--emerald);
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .slot-btn.selected {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .submit-btn {
+      margin-top: 0.35rem;
+      padding: 0.65rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--burgundy);
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--burgundy-dark);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .submit-btn:focus-visible,
+    .top-nav a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .status-msg {
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.45rem 0.7rem;
+      border-radius: 7px;
+    }
+
+    .status-msg:empty {
+      display: none;
+    }
+
+    .status-msg.err {
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+    }
+
+    .status-msg.ok {
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav" aria-label="Quick Book Navigation">
+    <a href="/">← Home</a>
+    <a href="/student-login">Student Portal</a>
+    <a href="/login">Teacher Portal</a>
+  </nav>
+
+  <main class="booking-card">
+    <h1>Book a Meeting</h1>
+    <p class="subtitle">Select a teacher or tutor, pick a date and open time slot, and enter your details.</p>
+
+    <form id="quickBookForm" novalidate>
+      <div class="field">
+        <label for="providerSelect">Teacher / Tutor</label>
+        <select id="providerSelect" name="provider" required>
+          <option value="">Loading teachers &amp; tutors...</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="bookingDate">Date</label>
+        <input type="date" id="bookingDate" name="date" required />
+      </div>
+
+      <div class="field">
+        <label>Available Time Slots</label>
+        <div id="slotsContainer" class="slots-box">Select a teacher/tutor and date to load slots.</div>
+        <input type="hidden" id="selectedStartTime" name="startTime" />
+      </div>
+
+      <div class="field">
+        <label for="studentName">Your Name</label>
+        <input type="text" id="studentName" name="name" maxlength="80" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="field">
+        <label for="studentEmail">Your Email</label>
+        <input type="email" id="studentEmail" name="email" maxlength="120" placeholder="you@example.com" required />
+      </div>
+
+      <div class="field">
+        <label for="bookingNotes">Notes (optional)</label>
+        <textarea id="bookingNotes" name="notes" maxlength="300" placeholder="Topic, questions, or context"></textarea>
+      </div>
+
+      <button type="submit" id="confirmBookingBtn" class="submit-btn" disabled>Confirm Booking</button>
+      <div id="bookingStatus" class="status-msg" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    const formEl = document.getElementById('quickBookForm');
+    const providerSelect = document.getElementById('providerSelect');
+    const dateInput = document.getElementById('bookingDate');
+    const slotsContainer = document.getElementById('slotsContainer');
+    const startTimeInput = document.getElementById('selectedStartTime');
+    const submitBtn = document.getElementById('confirmBookingBtn');
+    const statusEl = document.getElementById('bookingStatus');
+
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    dateInput.min = todayStr;
+    dateInput.value = todayStr;
+
+    function setStatus(text, type = '') {
+      statusEl.textContent = text;
+      statusEl.className = `status-msg ${type}`.trim();
+    }
+
+    function clearSelectedSlot() {
+      startTimeInput.value = '';
+      submitBtn.disabled = true;
+      slotsContainer.querySelectorAll('.slot-btn').forEach((btn) => btn.classList.remove('selected'));
+    }
+
+    async function loadOwners() {
+      const res = await fetch('/api/owners');
+      const data = await res.json();
+      providerSelect.innerHTML = '';
+
+      if (!res.ok || !data.owners || data.owners.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'No teachers or tutors available yet';
+        providerSelect.appendChild(opt);
+        return;
+      }
+
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = '-- Select a teacher or tutor --';
+      providerSelect.appendChild(placeholder);
+
+      for (const owner of data.owners) {
+        const opt = document.createElement('option');
+        opt.value = owner.id;
+        opt.textContent = `${owner.name} (${owner.roleLabel})`;
+        providerSelect.appendChild(opt);
+      }
+
+      if (data.owners.length === 1) {
+        providerSelect.value = data.owners[0].id;
+      }
+    }
+
+    async function loadSlots() {
+      clearSelectedSlot();
+      const ownerId = providerSelect.value;
+      const date = dateInput.value;
+
+      if (!ownerId || !date) {
+        slotsContainer.textContent = 'Select a teacher/tutor and date to load slots.';
+        return;
+      }
+
+      slotsContainer.textContent = 'Checking availability...';
+      const res = await fetch(`/api/slots?ownerId=${encodeURIComponent(ownerId)}&date=${encodeURIComponent(date)}`);
+      const data = await res.json();
+      slotsContainer.innerHTML = '';
+
+      if (!res.ok) {
+        slotsContainer.textContent = data.error || 'Could not load slots.';
+        return;
+      }
+
+      if (!data.slots || data.slots.length === 0) {
+        slotsContainer.textContent = data.reason || 'No open slots on this date.';
+        return;
+      }
+
+      for (const slot of data.slots) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'slot-btn';
+        btn.textContent = `${slot.startTime} - ${slot.endTime}`;
+        btn.addEventListener('click', () => {
+          clearSelectedSlot();
+          btn.classList.add('selected');
+          startTimeInput.value = slot.startTime;
+          submitBtn.disabled = false;
+        });
+        slotsContainer.appendChild(btn);
+      }
+    }
+
+    formEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('');
+
+      const ownerId = providerSelect.value;
+      const date = dateInput.value;
+      const startTime = startTimeInput.value;
+      const clientName = document.getElementById('studentName').value.trim();
+      const clientEmail = document.getElementById('studentEmail').value.trim();
+      const notes = document.getElementById('bookingNotes').value;
+
+      if (!ownerId || !date || !startTime) {
+        setStatus('Please select a teacher/tutor, date, and open time slot.', 'err');
+        return;
+      }
+      if (clientName.length < 2) {
+        setStatus('Please enter your name (at least 2 characters).', 'err');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) {
+        setStatus('Please enter a valid email address.', 'err');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const res = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ownerId,
+          date,
+          startTime,
+          clientName,
+          clientEmail,
+          notes
+        })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setStatus(data.error || 'Could not complete booking.', 'err');
+        await loadSlots();
+        return;
+      }
+
+      setStatus(`Confirmed: ${data.booking.date} from ${data.booking.startTime} to ${data.booking.endTime}.`, 'ok');
+      document.getElementById('bookingNotes').value = '';
+      await loadSlots();
+    });
+
+    providerSelect.addEventListener('change', () => {
+      setStatus('');
+      loadSlots();
+    });
+
+    dateInput.addEventListener('change', () => {
+      setStatus('');
+      loadSlots();
+    });
+
+    (async function init() {
+      await loadOwners();
+      await loadSlots();
+    })();
+  </script>
+</body>
+</html>

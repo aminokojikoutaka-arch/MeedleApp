@@ -1,0 +1,131 @@
+[
+  {
+    "ownerId": "4052e51c-8533-470e-8638-6962a11bab23",
+    "slotDurationMinutes": 30,
+    "weeklyHours": {
+      "mon": {
+        "enabled": true,
+        "start": "09:01",
+        "end": "17:00"
+      },
+      "tue": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "wed": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "thu": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "fri": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "sat": {
+        "enabled": false,
+        "start": "10:00",
+        "end": "14:00"
+      },
+      "sun": {
+        "enabled": false,
+        "start": "10:00",
+        "end": "14:00"
+      }
+    },
+    "blockedDates": []
+  },
+  {
+    "ownerId": "a77ad547-249e-4a56-b83c-78b5c1fe0904",
+    "slotDurationMinutes": 30,
+    "weeklyHours": {
+      "mon": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "tue": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "wed": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "thu": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "fri": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "sat": {
+        "enabled": false,
+        "start": "10:00",
+        "end": "14:00"
+      },
+      "sun": {
+        "enabled": false,
+        "start": "10:00",
+        "end": "14:00"
+      }
+    },
+    "blockedDates": [
+      "2026-12-20",
+      "2027-01-01"
+    ]
+  },
+  {
+    "ownerId": "1354b128-1554-44c1-98c5-44ae5fae80e4",
+    "slotDurationMinutes": 30,
+    "weeklyHours": {
+      "mon": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "tue": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "wed": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "thu": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "fri": {
+        "enabled": true,
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "sat": {
+        "enabled": true,
+        "start": "10:00",
+        "end": "14:00"
+      },
+      "sun": {
+        "enabled": true,
+        "start": "10:00",
+        "end": "14:00"
+      }
+    },
+    "blockedDates": []
+  }
+]

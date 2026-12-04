@@ -1,0 +1,16 @@
+{
+  "name": "campus-meeting-portal",
+  "version": "1.0.0",
+  "description": "Dual-role student and teacher/tutor meeting booking portal with 6-digit email verification codes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-session": "^1.18.1"
+  }
+}
